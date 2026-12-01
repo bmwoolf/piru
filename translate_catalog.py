@@ -7777,6 +7777,111 @@ T = {
         "含多個工作表的試算表會按工作表分別匯出為檔案。逐一匯入即可；日記中已有的劑量會被略過。",
     ),
     "Doses imported": ("已导入的剂量", "已匯入的劑量"),
+    # Med list import (My Meds ▸ Import a List)
+    "Import a List": (
+        "导入清单",
+        "匯入清單",
+    ),
+    "Bring in a list of meds an AI assistant already knows. Copy the prompt and send it there, then paste the reply below. Piru shows you what it read before anything is saved.": (
+        "把 AI 助手已经知道的用药清单带进来。复制提示词并发送给它，再把回复粘贴到下方。Piru 会在保存任何内容之前向你展示读取结果。",
+        "把 AI 助理已經知道的用藥清單帶進來。複製提示詞並傳送給它，再把回覆貼到下方。Piru 會在儲存任何內容之前向你展示讀取結果。",
+    ),
+    "Prompt Copied": (
+        "已复制提示词",
+        "已複製提示詞",
+    ),
+    "Copy Prompt": (
+        "复制提示词",
+        "複製提示詞",
+    ),
+    "Piru sends nothing anywhere. The prompt goes where you paste it, and the reply comes back the same way.": (
+        "Piru 不会向任何地方发送任何内容。提示词由你粘贴到哪里就去哪里，回复也以同样的方式带回来。",
+        "Piru 不會向任何地方傳送任何內容。提示詞由你貼到哪裡就去哪裡，回覆也以同樣的方式帶回來。",
+    ),
+    "Reply": (
+        "回复",
+        "回覆",
+    ),
+    "A list you write yourself works too: a table with the columns Medication, Dose, Route, Schedule, Times and Start.": (
+        "自己写的清单也可以：一张包含 Medication、Dose、Route、Schedule、Times 和 Start 各列的表格。",
+        "自己寫的清單也可以：一張包含 Medication、Dose、Route、Schedule、Times 和 Start 各欄的表格。",
+    ),
+    "Meds to add": (
+        "待添加的用药",
+        "待新增的用藥",
+    ),
+    "Already in My Meds": (
+        "“我的用药”中已有",
+        "「我的用藥」中已有",
+    ),
+    "An assistant can get a dose or a schedule wrong. Check each med against its label.": (
+        "助手可能会把剂量或计划弄错。请对照标签逐项核对每项用药。",
+        "助理可能會把劑量或排程弄錯。請對照標籤逐項核對每項用藥。",
+    ),
+    "A med with times gets a reminder at each one.": (
+        "设有时间的用药会在每个时间收到提醒。",
+        "設有時間的用藥會在每個時間收到提醒。",
+    ),
+    "Piru fills in no dose or schedule a row leaves unclear. Add these in My Meds yourself.": (
+        "对于某一行没有写清楚的剂量或计划，Piru 不会代为填写。请在“我的用药”中自行添加这些用药。",
+        "對於某一列沒有寫清楚的劑量或排程，Piru 不會代為填寫。請在「我的用藥」中自行新增這些用藥。",
+    ),
+    "Meds added": (
+        "已添加的用药",
+        "已新增的用藥",
+    ),
+    "Each med is in My Meds, where you can change its schedule, times and reminders.": (
+        "每项用药都已在“我的用药”中，你可以在那里更改它的计划、时间和提醒。",
+        "每項用藥都已在「我的用藥」中，你可以在那裡更改它的排程、時間和提醒。",
+    ),
+    "Piru found no table of meds in this text. Paste the assistant's whole reply, header row included.": (
+        "Piru 在这段文字中没有找到用药表格。请粘贴助手的完整回复，包括表头行。",
+        "Piru 在這段文字中沒有找到用藥表格。請貼上助理的完整回覆，包括標題列。",
+    ),
+    "from %@": (
+        "自 %@ 起",
+        "自 %@ 起",
+    ),
+    "Row %lld: %@": (
+        "第 %lld 行：%@",
+        "第 %lld 列：%@",
+    ),
+    "no med name": (
+        "没有用药名称",
+        "沒有用藥名稱",
+    ),
+    "no dose": (
+        "没有剂量",
+        "沒有劑量",
+    ),
+    "“%@” isn't one exact dose": (
+        "“%@”不是一个确切的剂量",
+        "「%@」不是一個確切的劑量",
+    ),
+    "the dose “%@” has no unit": (
+        "剂量“%@”没有单位",
+        "劑量「%@」沒有單位",
+    ),
+    "“%@” isn't a route Piru knows": (
+        "Piru 不认识给药途径“%@”",
+        "Piru 不認識給藥途徑「%@」",
+    ),
+    "“%@” isn't a schedule Piru can read": (
+        "Piru 无法读取计划“%@”",
+        "Piru 無法讀取排程「%@」",
+    ),
+    "this schedule counts from a day, and the list gives none": (
+        "这个计划需要从某一天起算，而清单没有给出这一天",
+        "這個排程需要從某一天起算，而清單沒有給出這一天",
+    ),
+    "“%@” isn't a start date written as YYYY-MM-DD": (
+        "开始日期“%@”不是 YYYY-MM-DD 格式",
+        "開始日期「%@」不是 YYYY-MM-DD 格式",
+    ),
+    "“%@” isn't a list of clock times": (
+        "“%@”不是一组时刻",
+        "「%@」不是一組時刻",
+    ),
     "Already in your journal": ("日记中已有", "日記中已有"),
     "Imported doses are grouped into sessions in your journal.": (
         "导入的剂量会在日记中按场次分组。",
@@ -10783,6 +10888,36 @@ if __name__ == "__main__":
     NEW_KEYS.update(
         {
             "Biometrics",
+        }
+    )
+    NEW_KEYS.update(
+        {
+            "Import a List",
+            "Bring in a list of meds an AI assistant already knows. Copy the prompt and send it there, then paste the reply below. Piru shows you what it read before anything is saved.",
+            "Prompt Copied",
+            "Copy Prompt",
+            "Piru sends nothing anywhere. The prompt goes where you paste it, and the reply comes back the same way.",
+            "Reply",
+            "A list you write yourself works too: a table with the columns Medication, Dose, Route, Schedule, Times and Start.",
+            "Meds to add",
+            "Already in My Meds",
+            "An assistant can get a dose or a schedule wrong. Check each med against its label.",
+            "A med with times gets a reminder at each one.",
+            "Piru fills in no dose or schedule a row leaves unclear. Add these in My Meds yourself.",
+            "Meds added",
+            "Each med is in My Meds, where you can change its schedule, times and reminders.",
+            "Piru found no table of meds in this text. Paste the assistant's whole reply, header row included.",
+            "from %@",
+            "Row %lld: %@",
+            "no med name",
+            "no dose",
+            "“%@” isn't one exact dose",
+            "the dose “%@” has no unit",
+            "“%@” isn't a route Piru knows",
+            "“%@” isn't a schedule Piru can read",
+            "this schedule counts from a day, and the list gives none",
+            "“%@” isn't a start date written as YYYY-MM-DD",
+            "“%@” isn't a list of clock times",
         }
     )
     print("--- Piru main app catalog ---")

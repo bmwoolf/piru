@@ -4050,6 +4050,33 @@ ES = {
     "Your fingerprint or face opens whichever journal is showing.": "Tu huella o tu cara abren el diario que se esté mostrando.",
     # App Lock: the pad's short biometric label
     "Biometrics": "Biometría",
+    # Med list import (My Meds ▸ Import a List)
+    "Import a List": "Importar una lista",
+    "Bring in a list of meds an AI assistant already knows. Copy the prompt and send it there, then paste the reply below. Piru shows you what it read before anything is saved.": "Trae una lista de medicamentos que un asistente de IA ya conoce. Copia la instrucción y envíasela, luego pega la respuesta abajo. Piru te muestra lo que leyó antes de guardar nada.",
+    "Prompt Copied": "Instrucción copiada",
+    "Copy Prompt": "Copiar instrucción",
+    "Piru sends nothing anywhere. The prompt goes where you paste it, and the reply comes back the same way.": "Piru no envía nada a ninguna parte. La instrucción va adonde tú la pegues, y la respuesta vuelve de la misma forma.",
+    "Reply": "Respuesta",
+    "A list you write yourself works too: a table with the columns Medication, Dose, Route, Schedule, Times and Start.": "También sirve una lista que escribas tú: una tabla con las columnas Medication, Dose, Route, Schedule, Times y Start.",
+    "Meds to add": "Medicamentos para agregar",
+    "Already in My Meds": "Ya están en Mis medicamentos",
+    "An assistant can get a dose or a schedule wrong. Check each med against its label.": "Un asistente puede equivocarse con una dosis o un horario. Compara cada medicamento con su etiqueta.",
+    "A med with times gets a reminder at each one.": "Un medicamento con horas recibe un recordatorio a cada una.",
+    "Piru fills in no dose or schedule a row leaves unclear. Add these in My Meds yourself.": "Piru no completa ninguna dosis ni horario que una fila deje sin aclarar. Agrégalos tú en Mis medicamentos.",
+    "Meds added": "Medicamentos agregados",
+    "Each med is in My Meds, where you can change its schedule, times and reminders.": "Cada medicamento está en Mis medicamentos, donde puedes cambiar su horario, sus horas y sus recordatorios.",
+    "Piru found no table of meds in this text. Paste the assistant's whole reply, header row included.": "Piru no encontró ninguna tabla de medicamentos en este texto. Pega la respuesta completa del asistente, con la fila de encabezados.",
+    "from %@": "desde el %@",
+    "Row %lld: %@": "Fila %lld: %@",
+    "no med name": "sin nombre de medicamento",
+    "no dose": "sin dosis",
+    "“%@” isn't one exact dose": "“%@” no es una dosis exacta",
+    "the dose “%@” has no unit": "la dosis “%@” no tiene unidad",
+    "“%@” isn't a route Piru knows": "Piru no conoce la vía “%@”",
+    "“%@” isn't a schedule Piru can read": "Piru no puede leer “%@” como horario",
+    "this schedule counts from a day, and the list gives none": "este horario se cuenta desde un día, y la lista no da ninguno",
+    "“%@” isn't a start date written as YYYY-MM-DD": "“%@” no es una fecha de inicio escrita como YYYY-MM-DD",
+    "“%@” isn't a list of clock times": "“%@” no es una lista de horas",
 }
 
 # Spain only: the few strings Spain must see differently, such as the iOS Settings

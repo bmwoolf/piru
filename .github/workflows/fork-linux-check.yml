@@ -1,0 +1,51 @@
+# Fork-only: checks that need no macOS runner. Not part of the upstream change.
+name: Fork Linux check
+
+on:
+  push:
+    branches: [ci/linux-check]
+
+permissions:
+  contents: read
+
+jobs:
+  parser:
+    name: Med list parser (compile + tests, Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: apt-get update && apt-get install -y python3
+      - run: python3 fork-ci/make_harness.py
+      - run: swift test --package-path fork-ci/Harness 2>&1 | tail -150
+
+  lint:
+    name: SwiftFormat + SwiftLint (Linux binaries, CI's pinned versions)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SWIFTFORMAT_VERSION: 0.63.0
+      SWIFTLINT_VERSION: 0.65.1
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install SwiftFormat
+        run: |
+          curl -fsSL -o /tmp/swiftformat.zip "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat_linux.zip"
+          unzip -q -o /tmp/swiftformat.zip -d /tmp/swiftformat
+          ls /tmp/swiftformat
+          install -m 755 /tmp/swiftformat/swiftformat_linux "$RUNNER_TEMP/swiftformat"
+          "$RUNNER_TEMP/swiftformat" --version
+      - name: SwiftFormat (check only)
+        run: '"$RUNNER_TEMP/swiftformat" --lint Piru PiruTests Shared'
+      - name: Install SwiftLint
+        if: always()
+        run: |
+          curl -fsSL -o /tmp/swiftlint.zip "https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/swiftlint_linux_amd64.zip"
+          unzip -q -o /tmp/swiftlint.zip -d /tmp/swiftlint
+          ls /tmp/swiftlint
+          install -m 755 /tmp/swiftlint/swiftlint-static "$RUNNER_TEMP/swiftlint" || install -m 755 /tmp/swiftlint/swiftlint "$RUNNER_TEMP/swiftlint"
+          "$RUNNER_TEMP/swiftlint" --version
+      - name: SwiftLint
+        if: always()
+        run: '"$RUNNER_TEMP/swiftlint" lint --quiet'

@@ -283,9 +283,9 @@ enum MedListParser {
     /// answer in is the one ``MedListSchedule`` reads.
     static let prompt = """
     List every medication and supplement I take, from what I have told you, as a CSV table in one code block and nothing else. Use exactly this header row:
-
+    
     \(columns.joined(separator: ","))
-
+    
     One row per medication and strength:
     - Medication: the brand or generic name, as I use it.
     - Dose: the amount taken each time, with its unit, such as 27 mg or 50 mcg.
@@ -293,12 +293,18 @@ enum MedListParser {
     - Schedule: one of daily, every other day, every N days, weekly, every 2 weeks, monthly, as needed, or the weekdays it is taken on, such as Mon Wed Fri. For a weekly medication give its weekday if you know it.
     - Times: each time of day it is taken, as 24-hour HH:MM separated by spaces, such as 08:00 20:00. Leave it empty if there is no set time.
     - Start: for every other day, every N days, weekly, every 2 weeks and monthly schedules, a date the dose is due on, as YYYY-MM-DD. Leave it empty otherwise.
-
+    
     Use a period as the decimal mark. If you do not know a dose or a schedule, leave that cell empty. Do not guess.
     """
 
     private enum Column: CaseIterable {
-        case schedule, times, start, name, dose, unit, route
+        case schedule
+        case times
+        case start
+        case name
+        case dose
+        case unit
+        case route
     }
 
     private static let nameHeaders: Set<String> = ["medications", "medicines", "medication name", "med name"]

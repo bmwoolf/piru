@@ -40,7 +40,7 @@ private enum Fixtures {
     /// fenced block, and a sentence after it.
     static let reply = """
     Here is your medication list, formatted as CSV:
-
+    
     ```csv
     Medication,Dose,Route,Schedule,Times,Start
     Concerta,27 mg,oral,daily,08:00,
@@ -49,7 +49,7 @@ private enum Fixtures {
     Vitamin Zed,5 mg,oral,as needed,09:00,
     Methylphenidate,10 mg,oral,Mon Wed Fri,07:30 12:30,
     ```
-
+    
     Let me know if anything is missing, or if a dose has changed.
     """
 

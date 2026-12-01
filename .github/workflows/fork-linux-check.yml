@@ -37,7 +37,7 @@ jobs:
           install -m 755 /tmp/swiftformat/swiftformat_linux "$RUNNER_TEMP/swiftformat"
           "$RUNNER_TEMP/swiftformat" --version
       - name: SwiftFormat (check only)
-        run: '"$RUNNER_TEMP/swiftformat" --lint Piru PiruTests Shared'
+        run: '"$RUNNER_TEMP/swiftformat" . --lint'
       - name: Install SwiftLint
         if: always()
         run: |

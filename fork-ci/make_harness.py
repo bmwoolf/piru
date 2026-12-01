@@ -58,6 +58,8 @@ def main() -> None:
 
 enum SubstanceCategory { case supplement, other }
 
+enum SpreadsheetDateOrder: Equatable { case dayMonthYear, monthDayYear }
+
 struct Substance {
     let name: String
     let substanceUID: String?

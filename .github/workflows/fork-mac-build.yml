@@ -1,0 +1,70 @@
+# Fork-only: the upstream build + test job on other macOS runner types, for when
+# `macos-latest` has no capacity. Not part of the upstream change.
+name: Fork Mac build
+
+on:
+  push:
+    branches: [ci/linux-check]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build + med list tests (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26-intel, macos-15-intel, macos-26]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the bundled substance DB
+        run: pipeline/fetch-db.sh
+      - name: Select latest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i iphone | head -20
+      - name: Build the app for testing
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          xcodebuild -scheme Piru \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            build-for-testing 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -20 \
+            || { grep -E "(error|fatal error): " "$RUNNER_TEMP/build.log" | sort -u | head -80; exit 1; }
+      - name: New-file warnings
+        if: always()
+        run: grep -E "MedList|MyMedsHubView" "$RUNNER_TEMP/build.log" | grep -E "warning|error" | sort -u | head -40 || true
+      - name: Med list tests
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          xcodebuild -scheme Piru \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 60 \
+            -only-testing:PiruTests/MedListScheduleTests \
+            -only-testing:PiruTests/MedListTimesTests \
+            -only-testing:PiruTests/MedListTableTests \
+            -only-testing:PiruTests/MedListConversionTests \
+            -only-testing:PiruTests/MedListImportCommitTests \
+            test-without-building 2>&1 | tee "$RUNNER_TEMP/medlist.log" \
+            | awk '/Suite .* (started|passed|failed)|✘|recorded an issue|error:|Test run with/ { print; fflush() }'
+      - name: Full suite
+        if: always()
+        timeout-minutes: 12
+        run: |
+          set -o pipefail
+          xcodebuild -scheme Piru \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 60 \
+            -maximum-test-execution-time-allowance 120 \
+            test-without-building 2>&1 \
+            | awk '/✘|recorded an issue|Test run with/ { print; fflush() }' | tail -60

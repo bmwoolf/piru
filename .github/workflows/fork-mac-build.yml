@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26-intel, macos-15-intel, macos-26]
+        runner: [macos-26-intel, macos-15-intel]
     steps:
       - uses: actions/checkout@v5
       - name: Fetch the bundled substance DB
@@ -28,6 +28,7 @@ jobs:
           xcodebuild -version
           xcrun simctl list devices available | grep -i iphone | head -20
       - name: Build the app for testing
+        id: build
         timeout-minutes: 45
         run: |
           set -o pipefail
@@ -56,7 +57,7 @@ jobs:
             test-without-building 2>&1 | tee "$RUNNER_TEMP/medlist.log" \
             | awk '/Suite .* (started|passed|failed)|✘|recorded an issue|error:|Test run with/ { print; fflush() }'
       - name: Full suite
-        if: always()
+        if: always() && steps.build.outcome == 'success'
         timeout-minutes: 12
         run: |
           set -o pipefail

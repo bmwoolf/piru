@@ -184,6 +184,7 @@ struct MyMedsHubView: View {
     @Query private var substanceColors: [SubstanceColor]
 
     @State private var showingAddMed = false
+    @State private var showingImport = false
     /// A saved product no med names yet, opened in the add form to become one.
     @State private var adoptingProduct: CustomSubstanceEntry?
 
@@ -234,6 +235,11 @@ struct MyMedsHubView: View {
                     } label: {
                         Label("Notification Settings", systemImage: "bell.badge")
                     }
+                    Button {
+                        showingImport = true
+                    } label: {
+                        Label("Import a List", systemImage: "list.clipboard")
+                    }
                 }
                 .listRowBackground(CardBackground())
             }
@@ -258,6 +264,9 @@ struct MyMedsHubView: View {
         .sheet(isPresented: $showingAddMed) {
             MedFormView()
         }
+        .sheet(isPresented: $showingImport) {
+            MedListImportSheet()
+        }
         .sheet(item: $adoptingProduct) { product in
             MedFormView(product: product)
         }
@@ -271,7 +280,12 @@ struct MyMedsHubView: View {
                     systemImage: "pills",
                     description: Text("Keep track of what you take and when, with gentle reminders set up in one tap. Prescriptions, supplements, vitamins: anything on a schedule."),
                 )
-                addMedButton
+                VStack(spacing: Spacing.md) {
+                    addMedButton
+                    GlassPillButton(title: "Import a List", prominence: .neutral) {
+                        showingImport = true
+                    }
+                }
             }
         }
         .listRowBackground(CardBackground())

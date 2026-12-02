@@ -22,6 +22,10 @@ T = {
         "大概会有多舒服。低于基线即为下头。",
         "大概會有多舒服。低於基線即為下頭。",
     ),
+    "How pleasant it is likely to feel. It settles back to the baseline as the effect wears off.": (
+        "大概会有多舒服。效果消退后会回到基线。",
+        "大概會有多舒服。效果消退後會回到基線。",
+    ),
     "How activated or sedated. Below the baseline is sedation.": (
         "有多兴奋或多镇静。低于基线即为镇静。",
         "有多興奮或多鎮靜。低於基線即為鎮靜。",
@@ -29,6 +33,10 @@ T = {
     "Above the baseline reads as pleasant, below it as a comedown. An opioid adds warmth of its own but does not cancel a stimulant's comedown.": (
         "高于基线表示舒服，低于基线表示下头。阿片类会带来它自己的暖意，但不会抵消兴奋剂的下头。",
         "高於基線表示舒服，低於基線表示下頭。鴉片類會帶來它自己的暖意，但不會抵消興奮劑的下頭。",
+    ),
+    "Above the baseline reads as pleasant. Low dopamine stores do not pull Feeling down: they show on the stores chart and weigh on Energy.": (
+        "高于基线即为舒适。多巴胺储存偏低不会拉低感受：它显示在储存图上，并拖低精力。",
+        "高於基線即為舒適。多巴胺儲存偏低不會拉低感受：它顯示在儲存圖上，並拖低精力。",
     ),
     "Bar: participant range; dot: mean.": (
         "横条：参与者范围；圆点：均值。",
@@ -6422,6 +6430,11 @@ T = {
     ),
     "Personalize": ("个性化", "個人化"),
     "Pharma Search": ("药理搜索", "藥理搜尋"),
+    "Receptor Search": ("受体搜索", "受體搜尋"),
+    "Substances by target and binding strength": (
+        "按靶点和结合强度查找物质",
+        "依標靶和結合強度查找物質",
+    ),
     "Phenethylamines I Have Known and Loved, Shulgin & Shulgin (1991)": (
         "Phenethylamines I Have Known and Loved，Shulgin & Shulgin (1991)",
         "Phenethylamines I Have Known and Loved，Shulgin & Shulgin (1991)",
@@ -7777,6 +7790,111 @@ T = {
         "含多個工作表的試算表會按工作表分別匯出為檔案。逐一匯入即可；日記中已有的劑量會被略過。",
     ),
     "Doses imported": ("已导入的剂量", "已匯入的劑量"),
+    # Med list import (My Meds ▸ Import a List)
+    "Import a List": (
+        "导入清单",
+        "匯入清單",
+    ),
+    "Bring in a list of meds an AI assistant already knows. Copy the prompt and send it there, then paste the reply below. Piru shows you what it read before anything is saved.": (
+        "把 AI 助手已经知道的用药清单带进来。复制提示词并发送给它，再把回复粘贴到下方。Piru 会在保存任何内容之前向你展示读取结果。",
+        "把 AI 助理已經知道的用藥清單帶進來。複製提示詞並傳送給它，再把回覆貼到下方。Piru 會在儲存任何內容之前向你展示讀取結果。",
+    ),
+    "Prompt Copied": (
+        "已复制提示词",
+        "已複製提示詞",
+    ),
+    "Copy Prompt": (
+        "复制提示词",
+        "複製提示詞",
+    ),
+    "Piru sends nothing anywhere. The prompt goes where you paste it, and the reply comes back the same way.": (
+        "Piru 不会向任何地方发送任何内容。提示词由你粘贴到哪里就去哪里，回复也以同样的方式带回来。",
+        "Piru 不會向任何地方傳送任何內容。提示詞由你貼到哪裡就去哪裡，回覆也以同樣的方式帶回來。",
+    ),
+    "Reply": (
+        "回复",
+        "回覆",
+    ),
+    "A list you write yourself works too: a table with the columns Medication, Dose, Route, Schedule, Times and Start.": (
+        "自己写的清单也可以：一张包含 Medication、Dose、Route、Schedule、Times 和 Start 各列的表格。",
+        "自己寫的清單也可以：一張包含 Medication、Dose、Route、Schedule、Times 和 Start 各欄的表格。",
+    ),
+    "Meds to add": (
+        "待添加的用药",
+        "待新增的用藥",
+    ),
+    "Already in My Meds": (
+        "“我的用药”中已有",
+        "「我的用藥」中已有",
+    ),
+    "An assistant can get a dose or a schedule wrong. Check each med against its label.": (
+        "助手可能会把剂量或计划弄错。请对照标签逐项核对每项用药。",
+        "助理可能會把劑量或排程弄錯。請對照標籤逐項核對每項用藥。",
+    ),
+    "A med with times gets a reminder at each one.": (
+        "设有时间的用药会在每个时间收到提醒。",
+        "設有時間的用藥會在每個時間收到提醒。",
+    ),
+    "Piru fills in no dose or schedule a row leaves unclear. Add these in My Meds yourself.": (
+        "对于某一行没有写清楚的剂量或计划，Piru 不会代为填写。请在“我的用药”中自行添加这些用药。",
+        "對於某一列沒有寫清楚的劑量或排程，Piru 不會代為填寫。請在「我的用藥」中自行新增這些用藥。",
+    ),
+    "Meds added": (
+        "已添加的用药",
+        "已新增的用藥",
+    ),
+    "Each med is in My Meds, where you can change its schedule, times and reminders.": (
+        "每项用药都已在“我的用药”中，你可以在那里更改它的计划、时间和提醒。",
+        "每項用藥都已在「我的用藥」中，你可以在那裡更改它的排程、時間和提醒。",
+    ),
+    "Piru found no table of meds in this text. Paste the assistant's whole reply, header row included.": (
+        "Piru 在这段文字中没有找到用药表格。请粘贴助手的完整回复，包括表头行。",
+        "Piru 在這段文字中沒有找到用藥表格。請貼上助理的完整回覆，包括標題列。",
+    ),
+    "from %@": (
+        "自 %@ 起",
+        "自 %@ 起",
+    ),
+    "Row %lld: %@": (
+        "第 %lld 行：%@",
+        "第 %lld 列：%@",
+    ),
+    "no med name": (
+        "没有用药名称",
+        "沒有用藥名稱",
+    ),
+    "no dose": (
+        "没有剂量",
+        "沒有劑量",
+    ),
+    "“%@” isn't one exact dose": (
+        "“%@”不是一个确切的剂量",
+        "「%@」不是一個確切的劑量",
+    ),
+    "the dose “%@” has no unit": (
+        "剂量“%@”没有单位",
+        "劑量「%@」沒有單位",
+    ),
+    "“%@” isn't a route Piru knows": (
+        "Piru 不认识给药途径“%@”",
+        "Piru 不認識給藥途徑「%@」",
+    ),
+    "“%@” isn't a schedule Piru can read": (
+        "Piru 无法读取计划“%@”",
+        "Piru 無法讀取排程「%@」",
+    ),
+    "this schedule counts from a day, and the list gives none": (
+        "这个计划需要从某一天起算，而清单没有给出这一天",
+        "這個排程需要從某一天起算，而清單沒有給出這一天",
+    ),
+    "“%@” isn't a start date written as YYYY-MM-DD": (
+        "开始日期“%@”不是 YYYY-MM-DD 格式",
+        "開始日期「%@」不是 YYYY-MM-DD 格式",
+    ),
+    "“%@” isn't a list of clock times": (
+        "“%@”不是一组时刻",
+        "「%@」不是一組時刻",
+    ),
     "Already in your journal": ("日记中已有", "日記中已有"),
     "Imported doses are grouped into sessions in your journal.": (
         "导入的剂量会在日记中按场次分组。",
@@ -8600,10 +8718,18 @@ T = {
         "模型估计的多巴胺（实线）及其逐渐适应的水平（虚线）。高于该水平时，模型将其视为奖赏；低于该水平且储存不足时，视为下头。",
         "模型估計的多巴胺（實線）及其逐漸適應的水準（虛線）。高於該水準時，模型將其視為獎賞；低於該水準且儲存不足時，視為下頭。",
     ),
+    "Modeled dopamine (solid) and the level it adapts to (dashed). The gap above that level is what the model reads as reward.": (
+        "模型估计的多巴胺（实线）及其逐渐适应的水平（虚线）。高出该水平的部分即模型视为的奖赏。",
+        "模型估計的多巴胺（實線）及其逐漸適應的水準（虛線）。高出該水準的部分即模型視為的獎賞。",
+    ),
     "Dopamine stores": ("多巴胺储存", "多巴胺儲存"),
     "How full the modeled vesicle stores are. Releasers draw them down; synthesis refills them, slower while dopamine is still high.": (
         "模型中囊泡储存的充盈程度。释放剂会将其消耗；合成会将其补充，多巴胺仍偏高时补充较慢。",
         "模型中囊泡儲存的充盈程度。釋放劑會將其消耗；合成會將其補充，多巴胺仍偏高時補充較慢。",
+    ),
+    "How full the modeled vesicle stores are. Releasers draw them down; synthesis refills them, slower while dopamine is still high. Low stores weigh on Energy as lethargy.": (
+        "模型中囊泡储存的充盈程度。释放剂会将其消耗；合成会将其补充，多巴胺仍偏高时补充较慢。储存偏低时会以倦怠拖低精力。",
+        "模型中囊泡儲存的充盈程度。釋放劑會將其消耗；合成會將其補充，多巴胺仍偏高時補充較慢。儲存偏低時會以倦怠拖低精力。",
     ),
     "resting": ("静息", "靜息"),
     "full": ("充满", "充滿"),
@@ -8623,6 +8749,10 @@ T = {
     "Dopamine adapts toward its recent level. Above that level the model reads reward; below it, once the stores run low, comedown.": (
         "多巴胺会逐渐适应其近期水平。高于该水平时，模型将其视为奖赏；低于该水平且储存不足时，视为下头。",
         "多巴胺會逐漸適應其近期水準。高於該水準時，模型將其視為獎賞；低於該水準且儲存不足時，視為下頭。",
+    ),
+    "Dopamine adapts toward its recent level. The gap above that level is what the model reads as reward.": (
+        "多巴胺会逐渐适应其近期水平。高出该水平的部分即模型视为的奖赏。",
+        "多巴胺會逐漸適應其近期水準。高出該水準的部分即模型視為的獎賞。",
     ),
     "1 day ago": ("1 天前", "1 天前"),
     "Discard Note": ("放弃备注", "放棄備註"),
@@ -8672,6 +8802,63 @@ T = {
     ),
     # App Lock: the pad's short biometric label
     "Biometrics": ("生物识别", "生物辨識"),
+    # The drawn story on "How this works".
+    "An example: one dose of amphetamine by mouth, as the model estimates it.": (
+        "示例：口服一剂苯丙胺，按模型的估计绘制。",
+        "範例：口服一劑安非他命，依模型的估計繪製。",
+    ),
+    "One dose, as the model draws it. The good feeling peaks around hour %lld, the weight around hour %lld.": (
+        "模型绘出的一剂。愉悦感约在第 %lld 小时最强，沉重感约在第 %lld 小时最强。",
+        "模型繪出的一劑。愉悅感約在第 %lld 小時最強，沉重感約在第 %lld 小時最強。",
+    ),
+    "You take a dose. Dopamine goes up and stays up for hours.": (
+        "你服下一剂。多巴胺升高，并持续数小时。",
+        "你服下一劑。多巴胺升高，並持續數小時。",
+    ),
+    "Your brain gets used to it.": ("你的大脑会逐渐适应。", "你的大腦會逐漸適應。"),
+    "What feels good is the gap between the two.": (
+        "让你感觉好的，是两者之间的差距。",
+        "讓你感覺好的，是兩者之間的差距。",
+    ),
+    "So it feels best on the way up. Two hours after the peak, dopamine is down %@ and the good feeling is down %@.": (
+        "所以上升阶段感觉最好。峰值过后两小时，多巴胺下降 %@，愉悦感下降 %@。",
+        "所以上升階段感覺最好。峰值過後兩小時，多巴胺下降 %@，愉悅感下降 %@。",
+    ),
+    "The dose also uses up dopamine stores. They take hours to refill.": (
+        "这一剂还会消耗多巴胺储存，需要数小时才能补回。",
+        "這一劑還會消耗多巴胺儲存，需要數小時才能補回。",
+    ),
+    "While the stores are low you feel a weight: tense and restless.": (
+        "储存偏低时，你会感到一种沉重感：紧绷、坐立不安。",
+        "儲存偏低時，你會感到一種沉重感：緊繃、坐立不安。",
+    ),
+    "Energy comes first. It dips while the stores are low, then outlasts the good feeling.": (
+        "精力最先出现。储存偏低时它会回落，之后比愉悦感持续得更久。",
+        "精力最先出現。儲存偏低時它會回落，之後比愉悅感持續得更久。",
+    ),
+    "The same dose again at hour %lld: dopamine goes %@ higher, it feels %@ better than the first time, and the weight is %@× heavier.": (
+        "在第 %lld 小时再服同样一剂：多巴胺再高出 %@，感觉比第一次好 %@，沉重感是原来的 %@ 倍。",
+        "在第 %lld 小時再服同樣一劑：多巴胺再高出 %@，感覺比第一次好 %@，沉重感是原來的 %@ 倍。",
+    ),
+    "The same dose again at hour %lld: dopamine goes %@ higher, it feels %@ less good than the first time, and the weight is %@× heavier.": (
+        "在第 %lld 小时再服同样一剂：多巴胺再高出 %@，感觉比第一次差 %@，沉重感是原来的 %@ 倍。",
+        "在第 %lld 小時再服同樣一劑：多巴胺再高出 %@，感覺比第一次差 %@，沉重感是原來的 %@ 倍。",
+    ),
+    "The same dose again at hour %lld: dopamine goes %@ higher, it feels no better than the first time, and the weight is %@× heavier.": (
+        "在第 %lld 小时再服同样一剂：多巴胺再高出 %@，感觉并不比第一次更好，沉重感是原来的 %@ 倍。",
+        "在第 %lld 小時再服同樣一劑：多巴胺再高出 %@，感覺並不比第一次更好，沉重感是原來的 %@ 倍。",
+    ),
+    "Previous step": ("上一步", "上一步"),
+    "Next step": ("下一步", "下一步"),
+    "Pause": ("暂停", "暫停"),
+    "Play the explanation · %@": ("播放讲解 · %@", "播放講解 · %@"),
+    "Replay": ("重播", "重播"),
+    "Play": ("播放", "播放"),
+    "Step": ("步骤", "步驟"),
+    "what your brain is used to": ("大脑已适应的水平", "大腦已適應的水準"),
+    "the gap": ("差距", "差距"),
+    "weight": ("沉重感", "沉重感"),
+    "Assumptions and limits": ("假设与局限", "假設與限制"),
 }
 
 # Widget translations
@@ -8975,6 +9162,11 @@ if __name__ == "__main__":
     # catalog yet. List them here so they get inserted; clear once Xcode has
     # picked them up on a real build (after which they're update-only).
     NEW_KEYS: set[str] = {
+        "How pleasant it is likely to feel. It settles back to the baseline as the effect wears off.",
+        "Modeled dopamine (solid) and the level it adapts to (dashed). The gap above that level is what the model reads as reward.",
+        "How full the modeled vesicle stores are. Releasers draw them down; synthesis refills them, slower while dopamine is still high. Low stores weigh on Energy as lethargy.",
+        "Above the baseline reads as pleasant. Low dopamine stores do not pull Feeling down: they show on the stores chart and weigh on Energy.",
+        "Dopamine adapts toward its recent level. The gap above that level is what the model reads as reward.",
         "Me",
         "This device's own profile can't be deleted.",
         "That profile no longer exists.",
@@ -10783,6 +10975,64 @@ if __name__ == "__main__":
     NEW_KEYS.update(
         {
             "Biometrics",
+        }
+    )
+    NEW_KEYS.update({"Receptor Search", "Substances by target and binding strength"})
+    NEW_KEYS.update(
+        {
+            "An example: one dose of amphetamine by mouth, as the model estimates it.",
+            "One dose, as the model draws it. The good feeling peaks around hour %lld, the weight around hour %lld.",
+            "You take a dose. Dopamine goes up and stays up for hours.",
+            "Your brain gets used to it.",
+            "What feels good is the gap between the two.",
+            "So it feels best on the way up. Two hours after the peak, dopamine is down %@ and the good feeling is down %@.",
+            "The dose also uses up dopamine stores. They take hours to refill.",
+            "While the stores are low you feel a weight: tense and restless.",
+            "Energy comes first. It dips while the stores are low, then outlasts the good feeling.",
+            "The same dose again at hour %lld: dopamine goes %@ higher, it feels %@ better than the first time, and the weight is %@× heavier.",
+            "The same dose again at hour %lld: dopamine goes %@ higher, it feels %@ less good than the first time, and the weight is %@× heavier.",
+            "The same dose again at hour %lld: dopamine goes %@ higher, it feels no better than the first time, and the weight is %@× heavier.",
+            "Previous step",
+            "Next step",
+            "Pause",
+            "Play the explanation · %@",
+            "Replay",
+            "Play",
+            "Step",
+            "what your brain is used to",
+            "the gap",
+            "weight",
+            "Assumptions and limits",
+        }
+    )
+    NEW_KEYS.update(
+        {
+            "Import a List",
+            "Bring in a list of meds an AI assistant already knows. Copy the prompt and send it there, then paste the reply below. Piru shows you what it read before anything is saved.",
+            "Prompt Copied",
+            "Copy Prompt",
+            "Piru sends nothing anywhere. The prompt goes where you paste it, and the reply comes back the same way.",
+            "Reply",
+            "A list you write yourself works too: a table with the columns Medication, Dose, Route, Schedule, Times and Start.",
+            "Meds to add",
+            "Already in My Meds",
+            "An assistant can get a dose or a schedule wrong. Check each med against its label.",
+            "A med with times gets a reminder at each one.",
+            "Piru fills in no dose or schedule a row leaves unclear. Add these in My Meds yourself.",
+            "Meds added",
+            "Each med is in My Meds, where you can change its schedule, times and reminders.",
+            "Piru found no table of meds in this text. Paste the assistant's whole reply, header row included.",
+            "from %@",
+            "Row %lld: %@",
+            "no med name",
+            "no dose",
+            "“%@” isn't one exact dose",
+            "the dose “%@” has no unit",
+            "“%@” isn't a route Piru knows",
+            "“%@” isn't a schedule Piru can read",
+            "this schedule counts from a day, and the list gives none",
+            "“%@” isn't a start date written as YYYY-MM-DD",
+            "“%@” isn't a list of clock times",
         }
     )
     print("--- Piru main app catalog ---")
